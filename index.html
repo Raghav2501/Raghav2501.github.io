@@ -280,8 +280,88 @@ h2 {
 }
 .tag:hover { border-color: var(--accent-md); color: var(--accent); background: var(--accent-lt); }
 
+/* ── EXPERIENCE ── */
+#experience { background: var(--white); }
+.exp-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+.exp-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.exp-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; bottom: 0; width: 3px;
+  background: var(--accent);
+}
+.exp-card.current { background: var(--accent-lt); border-color: var(--accent-md); }
+.exp-card.current::after { background: var(--teal); }
+.exp-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  flex-wrap: wrap; gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+.exp-role-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; }
+.exp-role {
+  font-family: var(--font-disp);
+  font-size: 1.15rem;
+  color: var(--text);
+  font-weight: 600;
+}
+.current-badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--teal);
+  background: var(--teal-lt);
+  border: 1px solid var(--teal);
+  border-radius: 20px;
+  padding: 0.18rem 0.65rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.current-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--teal);
+  animation: blink 2s ease-in-out infinite;
+}
+.exp-period {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text3);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.exp-company {
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  margin-bottom: 0.9rem;
+}
+.exp-detail { list-style: none; }
+.exp-detail li {
+  font-size: 0.86rem;
+  color: var(--text2);
+  padding: 0.4rem 0;
+  display: flex; align-items: flex-start; gap: 0.6rem;
+  line-height: 1.65;
+  font-weight: 300;
+}
+.exp-detail li::before {
+  content: '→';
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
 /* ── PROJECTS ── */
-#projects { background: var(--white); }
+#projects { background: var(--bg); }
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -385,7 +465,7 @@ h2 {
 }
 
 /* ── EDUCATION ── */
-#education { background: var(--bg); }
+#education { background: var(--white); }
 .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
 .edu-card {
   background: var(--white);
@@ -433,7 +513,7 @@ h2 {
 
 /* ── CONTACT ── */
 #contact {
-  background: var(--white);
+  background: var(--bg);
   border-top: 1px solid var(--border);
 }
 .contact-inner {
@@ -494,7 +574,7 @@ h2 {
 /* Lang scores */
 .lang-scores { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .score-item {
-  background: var(--bg);
+  background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1rem 1.1rem;
@@ -562,6 +642,7 @@ footer {
 <nav>
   <div class="nav-logo">RG.portfolio</div>
   <ul class="nav-links">
+    <li><a href="#experience">experience</a></li>
     <li><a href="#skills">skills</a></li>
     <li><a href="#projects">projects</a></li>
     <li><a href="#education">education</a></li>
@@ -575,13 +656,13 @@ footer {
   <div class="container hero-content">
     <div class="hero-grid">
       <div>
-        <div class="hero-eyebrow">Instrumentation & Automation Engineer</div>
+        <div class="hero-eyebrow">OT Support · BMC Manufacturing Ireland</div>
         <h1>Ragavantiran <em>Gurumoorthy</em></h1>
         <p class="hero-desc">
-          Graduate engineer bridging physical instrumentation and digital automation. Specialising in IoT-enabled sensor systems, process control, and embedded computing — targeting the Life Sciences, Industrial Automation, and technology sectors.
+          Currently working in OT Support at BMC Manufacturing Ireland, bridging IT systems and the production floor. Building toward industrial automation and PLC programming — with a foundation in IoT-enabled sensor systems, process control, and embedded computing.
         </p>
         <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#experience" class="btn btn-primary">View Experience</a>
           <a href="mailto:krraghav1002@gmail.com" class="btn btn-outline">Get in Touch</a>
         </div>
       </div>
@@ -607,6 +688,51 @@ footer {
           <div class="stat-label">English score /160</div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Current role</div>
+    <h2>Experience</h2>
+    <p class="section-desc">Currently working at BMC Manufacturing Ireland, where an internal move took me from the production floor into OT support — working at the intersection of IT systems and manufacturing operations.</p>
+    <div class="exp-grid">
+
+      <div class="exp-card current">
+        <div class="exp-header">
+          <div class="exp-role-wrap">
+            <div class="exp-role">OT Support</div>
+            <div class="current-badge"><span class="current-dot"></span>Current</div>
+          </div>
+          <div class="exp-period">Dec 2026 — Present</div>
+        </div>
+        <div class="exp-company">BMC Manufacturing Ireland · Dublin, Ireland</div>
+        <ul class="exp-detail">
+          <li>Configure and deploy Ingersoll Rand production tools, including Wi-Fi setup, firmware updates, and assignment to production lines</li>
+          <li>Upload and track calibration certificates in JIRA and PICO MES; add and manage devices across both systems</li>
+          <li>Roll out new tablets for the production floor, applying company security policy via Microsoft Intune</li>
+          <li>Deploy laptops for Quality Control and other departments using Windows Autopilot for new hires and existing employees</li>
+          <li>Manage the IT stock room and resolve day-to-day JIRA ticket issues</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-role-wrap">
+            <div class="exp-role">Assembler</div>
+          </div>
+          <div class="exp-period">Oct 2026 — Dec 2026</div>
+        </div>
+        <div class="exp-company">BMC Manufacturing Ireland · Dublin, Ireland</div>
+        <ul class="exp-detail">
+          <li>Operated PICO MES scanning stations daily, logging quality checks on completed panel doors against build diagrams</li>
+          <li>Assembled cabinet doors, fitting mimic diagrams and labelling according to circuit layout diagrams as part of the PDC build process</li>
+          <li>Supported new team members in learning the panel assembly and PICO scanning process</li>
+        </ul>
+      </div>
+
     </div>
   </div>
 </section>
@@ -653,15 +779,12 @@ footer {
         <div class="skill-group-title">Embedded Systems &amp; IoT</div>
         <div class="skill-tags">
           <span class="tag">C / C++</span>
-          
           <span class="tag">ESP32 / Arduino</span>
           <span class="tag">Raspberry Pi</span>
           <span class="tag">MQTT</span>
           <span class="tag">Wireless Sensor Networks</span>
-          
           <span class="tag">ThingSpeak</span>
           <span class="tag">Blynk IoT</span>
-          
         </div>
       </div>
     </div>
@@ -797,7 +920,7 @@ footer {
           <div class="visa-dot"></div>
           Stamp 1G — Full-time 40hrs/week — Valid for 2 Years
         </div>
-        <p>Based in Dublin, available for immediate start. Targeting Instrumentation Engineer and Systems Automation roles in Life Sciences, Pharma, and Industrial Automation — Ireland.</p>
+        <p>Currently working as OT Support at BMC Manufacturing Ireland, Dublin. Open to new opportunities in Industrial Automation and PLC Programming — targeting Life Sciences, Pharma, and Industrial Automation roles in Ireland.</p>
         <div class="contact-links">
           <a href="mailto:krraghav1002@gmail.com" class="contact-link">
             <div class="link-icon">@</div>
@@ -809,7 +932,7 @@ footer {
           </a>
           <a href="#" class="contact-link">
             <div class="link-icon">📍</div>
-            Dublin 24, Ireland
+            Dublin 15, Ireland
           </a>
         </div>
       </div>
@@ -845,7 +968,7 @@ footer {
 
 <footer>
   <div class="footer-text">© 2026 Ragavantiran Gurumoorthy</div>
-  <div class="footer-text">Dublin, Ireland — Available for immediate start</div>
+  <div class="footer-text">Dublin, Ireland — OT Support at BMC Manufacturing Ireland</div>
 </footer>
 
 </body>
